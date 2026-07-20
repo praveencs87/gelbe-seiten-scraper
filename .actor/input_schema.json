@@ -1,0 +1,33 @@
+{
+    "title": "Gelbe Seiten Scraper Input",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "startUrls": {
+            "title": "Start URLs",
+            "type": "array",
+            "description": "List of Gelbe Seiten search URLs.",
+            "editor": "requestListSources",
+            "default": [{"url": "https://www.gelbeseiten.de/Suche/Zahnarzt/M%C3%BCnchen"}],
+            "prefill": [{"url": "https://www.gelbeseiten.de/Suche/Zahnarzt/M%C3%BCnchen"}]
+        },
+        "maxItems": {
+            "title": "Max Leads",
+            "type": "integer",
+            "description": "Maximum number of leads to extract",
+            "editor": "number",
+            "minimum": 1,
+            "default": 100,
+            "prefill": 100
+        },
+        "proxyConfiguration": {
+            "title": "Proxy Configuration",
+            "type": "object",
+            "description": "Proxy settings. Apify Residential proxies (Germany) highly recommended.",
+            "editor": "proxy",
+            "default": { "useApifyProxy": true },
+            "prefill": { "useApifyProxy": true }
+        }
+    },
+    "required": ["startUrls"]
+}

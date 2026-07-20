@@ -1,0 +1,48 @@
+{
+    "actorSpecification": 1,
+    "name": "gelbe-seiten-scraper",
+    "title": "Gelbe Seiten Scraper",
+    "description": "Scrape Gelbe Seiten (German Yellow Pages) to extract verified B2B/B2C local business leads, phone numbers, addresses, and websites.",
+    "version": "1.0",
+    "isPublic": true,
+    "seoTitle": "Gelbe Seiten Scraper: Extract German Business Leads",
+    "seoDescription": "Scrape Gelbe Seiten for verified German B2B local business leads. Extract phone numbers, addresses, websites, and business categories for sales outreach.",
+    "categories": ["BUSINESS", "DATA_EXTRACTION", "LEAD_GENERATION"],
+    "defaultRunOptions": {
+        "build": "latest",
+        "timeoutSecs": 3600,
+        "memoryMbytes": 4096
+    },
+    "input": "./input_schema.json",
+    "output": "./output_schema.json",
+    "dockerfile": "../Dockerfile",
+    "minMemoryMbytes": 1024,
+    "maxMemoryMbytes": 8192,
+    "pricingModel": "PAY_PER_EVENT",
+    "pricingEvents": [
+        {
+            "eventName": "apify-actor-start",
+            "pricePerEvent": 0.00005,
+            "description": "Charged once when Actor starts"
+        },
+        {
+            "eventName": "lead-extracted",
+            "pricePerEvent": 0.002,
+            "description": "Charged per verified business lead extracted"
+        }
+    ],
+    "storages": {
+        "dataset": {
+            "actorSpecification": 1,
+            "title": "Extracted Leads",
+            "views": {
+                "overview": {
+                    "title": "Overview",
+                    "transformation": {
+                        "fields": ["name", "phone", "website", "address", "category"]
+                    }
+                }
+            }
+        }
+    }
+}

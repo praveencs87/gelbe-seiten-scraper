@@ -1,0 +1,14 @@
+{
+    "actorOutputSchemaVersion": 1,
+    "title": "Gelbe Seiten Scraper Output",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "dataset": {
+            "title": "Extracted Leads",
+            "type": "string",
+            "description": "Dataset containing scraped Gelbe Seiten local business leads",
+            "template": "default"
+        }
+    }
+}
